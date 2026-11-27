@@ -1,1 +1,136 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="웹캠의 손 움직임을 인식하여 이미지와 사운드를 합성하는 4인 팀 프로젝트."><title>손동작 기반 실시간 AR 효과 · Hyunjin Tech Notes</title><link rel="stylesheet" href="/tech-notes/style.css"></head><body><header><a href="/">HYUNJIN / TECH NOTES</a><div class="header-links"><a href="https://github.com/hyunjin0101">GitHub ↗</a><button class="theme" type="button" id="theme">다크 모드</button></div></header><div class="layout"><aside><div class="eyebrow">PERSONAL TECH BLOG</div><h2>Hyunjin<br>Tech Notes</h2><p>정보통신공학 · Computer Vision<br>AI · Spatial AI</p><nav aria-label="블로그 메뉴"><a href="/">홈</a><a href="/projects/gesture-ar/" class="current" aria-current="page">AR 제스처 프로젝트</a><a href="/projects/snack-ai/">과자 인식 프로젝트</a><a href="/study/image-processing/">영상처리 기초</a><a href="/ai/">AI 활용 기록</a><a href="/about/">소개 및 관심 분야</a></nav></aside><main id="home"><div class="crumb"><a href="/">홈</a> / 프로젝트 / AR</div><section class="hero"><div class="eyebrow">PROJECT · 2025.06 · TEAM</div><h1>손동작 기반 실시간 AR 효과</h1><p>웹캠의 손 움직임을 인식하여 이미지와 사운드를 합성하는 4인 팀 프로젝트.</p></section><article><h2>프로젝트 개요</h2><p>2025년 6월 AIFFEL에서 진행한 팀 프로젝트다. 손동작에 반응하는 실시간 시각·사운드 효과를 다루었다. 팀 프로젝트에서 효과별 코드 수정·디버깅, 사용 랜드마크와 판단 임계값 조정, 모듈 연동 및 출력 확인에 참여했다.</p><div class="pipeline"><span>웹캠 입력</span><b>→</b><span>MediaPipe Hands</span><b>→</b><span>제스처 판단</span><b>→</b><span>이미지 합성·사운드</span></div><h2>프로젝트 세부 기록</h2><div class="folder"><a href="./implementation.html"><div><strong>01. 시스템 구조와 효과별 구현</strong><small>TIGER · PIPE · LANDMARK · 알파 합성</small></div><span class="arrow" aria-hidden="true">→</span></a><a href="./debugging.html"><div><strong>02. 인식 문제와 코드 개선</strong><small>랜드마크 개수와 임계값 · 현재 공개 코드의 검증 범위</small></div><span class="arrow" aria-hidden="true">→</span></a></div><h2>공개 저장소</h2><p>현재 저장소는 효과별 모듈과 선택적 모델 추론 모드를 분리해 정리한 형태다. 프로젝트 당시 전체 팀 구현과 본인의 담당 범위, 이후 정리된 코드를 구분하여 기록한다.</p><p><a href="https://github.com/hyunjin0101/hand_gestured">GitHub 소스코드 ↗</a></p></article><footer>Hyunjin · Tech Notes &nbsp; · &nbsp; <a href="https://github.com/hyunjin0101">GitHub</a></footer></main></div><script src="/tech-notes/theme.js"></script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="웹캠의 손 움직임을 인식하여 이미지와 사운드를 합성하는 4인 팀 프로젝트."><title>손동작 기반 실시간 AR 효과 · Hyunjin Tech Notes</title><link rel="stylesheet" href="/tech-notes/style.css"></head><body><header><a href="/">HYUNJIN / TECH NOTES</a><div class="header-links"><a href="https://github.com/hyunjin0101">GitHub ↗</a><button class="theme" type="button" id="theme">다크 모드</button></div></header><div class="layout"><aside><div class="eyebrow">PERSONAL TECH BLOG</div><h2>Hyunjin<br>Tech Notes</h2><p>정보통신공학 · Computer Vision<br>AI · Spatial AI</p><nav aria-label="블로그 메뉴"><a href="/">홈</a><a href="/projects/gesture-ar/" class="current" aria-current="page">AR 제스처 프로젝트</a><a href="/projects/snack-ai/">과자 인식 프로젝트</a><a href="/study/image-processing/">영상처리 기초</a><a href="/ai/">AI 활용 기록</a><a href="/about/">소개 및 관심 분야</a></nav></aside><main id="home"><div class="crumb"><a href="/">홈</a> / 프로젝트 / AR</div><section class="hero"><div class="eyebrow">PROJECT · 2025.06 · TEAM</div><h1>손동작 기반 실시간 AR 효과</h1><p>웹캠의 손 움직임을 인식하여 이미지와 사운드를 합성하는 4인 팀 프로젝트.</p></section><article><h2>프로젝트 개요</h2><p>2025년 6월 AIFFEL에서 진행한 팀 프로젝트다. 손동작에 반응하는 실시간 시각·사운드 효과를 다루었다. 팀 프로젝트에서 효과별 코드 수정·디버깅, 사용 랜드마크와 판단 임계값 조정, 모듈 연동 및 출력 확인에 참여했다.</p><div class="pipeline"><span>웹캠 입력</span><b>→</b><span>MediaPipe Hands</span><b>→</b><span>제스처 판단</span><b>→</b><span>이미지 합성·사운드</span></div><h2>프로젝트 세부 기록</h2>
+<!-- AR 프로젝트 실제 실행 결과 -->
+<section class="ar-results" id="ar-results">
+
+    <h2>실제 실행 결과</h2>
+
+    <p class="result-description">
+        MediaPipe의 손 랜드마크를 활용하여
+        웹캠 영상에 시각 효과를 합성한 결과이다.
+        아래 이미지는 기존 프로젝트 포스터에
+        사용된 실제 실행 화면이다.
+    </p>
+
+    <div class="result-grid">
+
+        <!-- PIPE -->
+        <figure class="result-card">
+
+            <a href="./pipe.png"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="./pipe.png"
+                     alt="양손 랜드마크 기반 PIPE 효과 실행 화면"
+                     loading="lazy">
+            </a>
+
+            <figcaption class="result-content">
+
+                <span class="result-tag">
+                    EFFECT 01
+                </span>
+
+                <h3>PIPE</h3>
+
+                <p>
+                    양손의 엄지와 새끼손가락 좌표를
+                    활용하여 이미지를 배치하고,
+                    손의 위치와 움직임에 따라
+                    이미지의 크기와 방향을 조정한다.
+                </p>
+
+                <div class="result-keywords">
+                    <span>Hand Tracking</span>
+                    <span>Distance</span>
+                    <span>Image Resize</span>
+                </div>
+
+            </figcaption>
+
+        </figure>
+
+
+        <!-- TIGER -->
+        <figure class="result-card">
+
+            <a href="./tiger.png"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="./tiger.png"
+                     alt="손바닥 기반 TIGER 효과 실행 화면"
+                     loading="lazy">
+            </a>
+
+            <figcaption class="result-content">
+
+                <span class="result-tag">
+                    EFFECT 02
+                </span>
+
+                <h3>TIGER</h3>
+
+                <p>
+                    손바닥의 주요 랜드마크를 이용해
+                    중심 좌표를 계산하고,
+                    손바닥 중심과 검지 끝의 거리에 따라
+                    호랑이 발 이미지의 크기를 조정한다.
+                </p>
+
+                <div class="result-keywords">
+                    <span>Palm Center</span>
+                    <span>Landmarks</span>
+                    <span>Alpha Blending</span>
+                </div>
+
+            </figcaption>
+
+        </figure>
+
+
+        <!-- LANDMARK -->
+        <figure class="result-card">
+
+            <a href="./landmark.png"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="./landmark.png"
+                     alt="손가락 좌표 기반 LANDMARK 효과 실행 화면"
+                     loading="lazy">
+            </a>
+
+            <figcaption class="result-content">
+
+                <span class="result-tag">
+                    EFFECT 03
+                </span>
+
+                <h3>LANDMARK</h3>
+
+                <p>
+                    엄지와 검지 사이의 거리를 활용해
+                    효과의 실행 조건을 판단하고,
+                    손가락 위치에 맞춰 이미지와
+                    사운드 효과를 실행한다.
+                </p>
+
+                <div class="result-keywords">
+                    <span>Pinch Gesture</span>
+                    <span>Threshold</span>
+                    <span>Cooldown</span>
+                </div>
+
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <p class="result-source">
+        이미지 출처: 기존 AR 프로젝트 개선과정 포스터.
+        이미지를 클릭하면 원본을 확인할 수 있다.
+        본 이미지는 정량적 성능 평가 자료가 아닌
+        프로젝트 실행 화면이다.
+    </p>
+
+</section>
+<div class="folder"><a href="./implementation.html"><div><strong>01. 시스템 구조와 효과별 구현</strong><small>TIGER · PIPE · LANDMARK · 알파 합성</small></div><span class="arrow" aria-hidden="true">→</span></a><a href="./debugging.html"><div><strong>02. 인식 문제와 코드 개선</strong><small>랜드마크 개수와 임계값 · 현재 공개 코드의 검증 범위</small></div><span class="arrow" aria-hidden="true">→</span></a></div><h2>공개 저장소</h2><p>현재 저장소는 효과별 모듈과 선택적 모델 추론 모드를 분리해 정리한 형태다. 프로젝트 당시 전체 팀 구현과 본인의 담당 범위, 이후 정리된 코드를 구분하여 기록한다.</p><p><a href="https://github.com/hyunjin0101/hand_gestured">GitHub 소스코드 ↗</a></p></article><footer>Hyunjin · Tech Notes &nbsp; · &nbsp; <a href="https://github.com/hyunjin0101">GitHub</a></footer></main></div><script src="/tech-notes/theme.js"></script></body></html>
