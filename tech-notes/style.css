@@ -210,3 +210,38 @@ a:focus-visible, button:focus-visible {
     .hero .home-headline { font-size: clamp(23px, 6.7vw, 32px); }
     .hero h1 { font-size: 27px; }
 }
+
+/* Typography — Noto Sans KR, regular spacing and clear heading hierarchy */
+body {
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0;
+}
+h1, h2, h3, h4, aside h2, .post-card h3, .result-content h3 {
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    letter-spacing: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    font-weight: 600;
+}
+.hero h1 {
+    font-size: clamp(27px, 3.2vw, 38px);
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+.hero .home-headline {
+    font-size: clamp(28px, 3.5vw, 40px);
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+article h2, .section-head h2 { font-size: 23px; line-height: 1.5; }
+article h3, .post-card h3 { font-size: 18px; line-height: 1.55; }
+.result-content h3 { font-size: 20px; line-height: 1.5; }
+.folder strong { font-weight: 600; }
+@media (max-width: 480px) {
+    .hero h1, .hero .home-headline { font-size: 26px; line-height: 1.5; }
+    article h2, .section-head h2 { font-size: 21px; }
+}
