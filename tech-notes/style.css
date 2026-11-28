@@ -157,3 +157,56 @@
         transform: none;
     }
 }
+
+/* Readable Korean typography and a neutral dark default */
+html[data-theme=dark] {
+    color-scheme: dark;
+    --bg: #111214;
+    --panel: #1b1d20;
+    --ink: #f0f1f3;
+    --muted: #b5bac2;
+    --line: #34373c;
+    --accent: #8ed8cc;
+    --soft: #223632;
+    --code: #23262b;
+}
+html[data-theme=light] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --ink: #20242b;
+    --muted: #525b66;
+    --line: #dfe3e8;
+    --accent: #17645d;
+    --soft: #edf6f4;
+    --code: #f1f3f6;
+}
+body {
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+.hero h1 {
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.42;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+.hero .home-headline {
+    font-size: clamp(29px, 3.6vw, 43px);
+    line-height: 1.45;
+    margin: 14px 0 16px;
+}
+.home-headline span { display: block; }
+.hero p { font-size: 16px; line-height: 1.8; }
+.theme { min-height: 36px; }
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+@media (max-width: 480px) {
+    .hero .home-headline { font-size: clamp(23px, 6.7vw, 32px); }
+    .hero h1 { font-size: 27px; }
+}
